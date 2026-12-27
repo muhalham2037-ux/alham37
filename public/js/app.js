@@ -21,6 +21,10 @@ import { createHeroDemo } from './hero.js';
 const $ = (id) => document.getElementById(id);
 const NAME_KEY = 'pacu-kuda-nickname';
 const INTERP_DELAY_MS = 90;
+const TYPING_WORDS = [
+  'PACU', 'KUDA', 'LARI', 'CEPAT', 'KOMPAK', 'JUARA',
+  'NUSANTARA', 'MERAPI', 'RIMBA', 'SAMUDRA', 'KENCANA',
+];
 
 const els = {
   screenHome: $('screen-home'),
@@ -72,6 +76,9 @@ const els = {
   boostBanner: $('boost-banner'),
   boostBannerText: $('boost-banner-text'),
   raceFeed: $('race-feed'),
+  typingPanel: $('typing-panel'),
+  typingWord: $('typing-word'),
+  wordInput: $('word-input'),
   dockSelf: document.querySelector('.dock-self'),
   dockTeam: $('dock-team'),
   dockNumber: $('dock-number'),
@@ -148,6 +155,8 @@ let countdownKey = null;
 let boostBannerTimer = null;
 let finishFlashTimer = null;
 let sprintPointerId = null;
+let typingIndex = 0;
+let typingSide = 0;
 let connectionToastShown = false;
 let everConnected = false;
 
@@ -708,6 +717,43 @@ function raceControlsAvailable() {
   return state.screen === 'race' && Boolean(r) && !r.ended && !modalOpen();
 }
 
+function nextTypingWord() {
+  typingIndex = (typingIndex + 1) % TYPING_WORDS.length;
+  if (els.typingWord) els.typingWord.textContent = TYPING_WORDS[typingIndex];
+}
+
+function initTypingControls() {
+  typingIndex = Math.floor(Math.random() * TYPING_WORDS.length);
+  typingSide = 0;
+  if (els.typingWord) els.typingWord.textContent = TYPING_WORDS[typingIndex];
+  if (els.wordInput) {
+    els.wordInput.value = '';
+    els.wordInput.disabled = false;
+    els.wordInput.classList.remove('is-wrong', 'is-correct');
+  }
+  els.typingPanel?.classList.remove('hidden');
+}
+
+function handleTypedWord() {
+  const r = state.race;
+  if (!raceControlsAvailable() || !r || r.phase === 'countdown') return;
+  const typed = els.wordInput.value.trim().toUpperCase();
+  const target = TYPING_WORDS[typingIndex];
+  if (typed === target) {
+    pressStride(typingSide, typingSide === 0 ? els.btnLeft : els.btnRight);
+    typingSide = typingSide === 0 ? 1 : 0;
+    els.wordInput.value = '';
+    pulseClass(els.wordInput, 'is-correct', 180);
+    nextTypingWord();
+    return;
+  }
+  if (typed.length >= target.length) {
+    els.wordInput.value = '';
+    pulseClass(els.wordInput, 'is-wrong', 300);
+    audio.error();
+  }
+}
+
 function pressStride(side, button) {
   const r = state.race;
   if (!raceControlsAvailable()) return;
@@ -830,6 +876,8 @@ function cleanupRace() {
   if (els.resultsOverlay) els.resultsOverlay.classList.add('hidden');
   if (els.confettiLayer) els.confettiLayer.innerHTML = '';
   if (els.raceFeed) els.raceFeed.innerHTML = '';
+  els.typingPanel?.classList.add('hidden');
+  if (els.wordInput) els.wordInput.value = '';
   if (els.standingsList) els.standingsList.innerHTML = '';
   if (els.raceMarkers) els.raceMarkers.innerHTML = '';
   if (els.btnRematch) els.btnRematch.disabled = false;
@@ -962,6 +1010,7 @@ function startRaceSession(payload) {
   showScreen('race');
   setRoomParam(room.code);
   audio.startMusic();
+  initTypingControls();
   updateCountdown(r);
 }
 
@@ -1204,7 +1253,10 @@ function updateCountdown(r) {
   els.countdownTip.textContent = copy.tip;
   els.countdown.classList.remove('hidden');
   if (key === 'siap') audio.ready();
-  else if (key === 'go') audio.beep(true);
+  else if (key === 'go') {
+    audio.beep(true);
+    els.wordInput?.focus({ preventScroll: true });
+  }
   else audio.beep(false);
 }
 
@@ -2088,6 +2140,11 @@ function bindDomEvents() {
       e.preventDefault();
       createRoom();
     }
+  });
+
+  els.wordInput.addEventListener('input', handleTypedWord);
+  els.wordInput.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') e.preventDefault();
   });
 
   els.joinCode.addEventListener('input', () => {

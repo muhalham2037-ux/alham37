@@ -426,6 +426,73 @@
   pointer-events: none;
 }
 
+.typing-panel {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(340px, calc(100% - 32px));
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: center;
+  color: var(--cream);
+  background: rgba(8, 30, 24, 0.9);
+  border: 1px solid rgba(255, 212, 110, 0.42);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.typing-panel small {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.typing-panel strong {
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.typing-panel input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid transparent;
+  border-radius: 9px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 800;
+  outline: none;
+}
+
+.typing-panel input:focus { border-color: var(--gold); }
+.typing-panel input.is-wrong {
+  border-color: #f0653d;
+  animation: shake 0.25s ease;
+}
+.typing-panel input.is-correct { border-color: #35b97b; }
+
+.typing-panel span {
+  color: rgba(255, 247, 232, 0.65);
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .typing-panel {
+    bottom: 10px;
+    padding: 9px 11px;
+  }
+  .typing-panel strong { font-size: 24px; }
+}
+
 .feed-item {
   display: flex;
   align-items: center;
