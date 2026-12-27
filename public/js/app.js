@@ -765,7 +765,7 @@ function pressStride(side, button) {
   if (r.single) {
     const horse = r.singleHorses.find((h) => h.id === r.localId);
     if (horse && horse.lastSide !== side) {
-      horse.speed = Math.min(27, horse.speed + 0.98);
+      horse.speed = Math.min(27, horse.speed + 1.8);
       horse.lastSide = side;
     } else if (horse) {
       horse.speed *= 0.86;
@@ -1198,7 +1198,7 @@ const COUNTDOWN_COPY = {
   siap: {
     sub: 'SIAPKAN RITMEMU',
     num: 'SIAP',
-    tip: 'Tekan KIRI & KANAN bergantian setelah GO!',
+    tip: 'Ketik kata yang muncul secepat mungkin setelah GO!',
     cls: ' is-word',
   },
   '3': { sub: 'HITUNG MUNDUR', num: '3', tip: 'Siapkan jempolmu...', cls: '' },
@@ -1211,13 +1211,13 @@ const COUNTDOWN_COPY = {
   '1': {
     sub: 'HITUNG MUNDUR',
     num: '1',
-    tip: 'Tekan KIRI/KANAN bergantian untuk memacu kuda!',
+    tip: 'Ketik kata dengan tepat untuk memacu kuda!',
     cls: '',
   },
   go: {
     sub: 'AYO GAS!',
     num: 'GO!',
-    tip: 'A–D bergantian, tahan SPASI untuk sprint!',
+    tip: 'Ketik cepat, tahan SPASI untuk sprint!',
     cls: ' is-go',
   },
 };
@@ -2089,16 +2089,6 @@ function bindKeyboard() {
     if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
 
     switch (e.code) {
-      case 'KeyA':
-      case 'ArrowLeft':
-        e.preventDefault();
-        if (!e.repeat) pressStride(0, els.btnLeft);
-        break;
-      case 'KeyD':
-      case 'ArrowRight':
-        e.preventDefault();
-        if (!e.repeat) pressStride(1, els.btnRight);
-        break;
       case 'Space':
         e.preventDefault();
         if (!e.repeat) setSprintSource('sprintKey', true);

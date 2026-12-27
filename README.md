@@ -63,7 +63,7 @@ Isi nama joki lalu klik **Main Sendiri vs Bot**. Balapan berjalan langsung di br
 
 | Aksi | Keyboard | Layar sentuh |
 | --- | --- | --- |
-| Langkah kiri / kanan | `A` / `D` atau `←` / `→` (tekan bergantian) | Tombol **◀ KIRI** / **▶ KANAN** |
+| Memacu kuda | Ketik kata yang muncul secepat mungkin | Kolom ketik di tengah layar |
 | Sprint | Tahan `Spasi` | Tahan tombol **PACU** |
 | Serangan Beregu | `F` (saat Sinergi 100%) | Tombol **SERANG** (aktif saat Sinergi 100%) |
 | Jeda / keluar | `Esc` → konfirmasi keluar | Tombol **✕** di kanan atas |

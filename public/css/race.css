@@ -766,10 +766,13 @@
   gap: 8px;
 }
 
-.stride-pad,
 .action-pad {
   display: flex;
   gap: 8px;
+}
+
+.stride-pad {
+  display: none;
 }
 
 .ctrl-btn {
