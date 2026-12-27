@@ -1,0 +1,1156 @@
+/* =========================================================
+   BALAPAN — HUD atas, panggung canvas, dock kendali
+   ========================================================= */
+
+.race-screen {
+  height: 100dvh;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0a201a;
+  color: var(--cream);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- HUD atas ---------- */
+.race-top {
+  position: relative;
+  z-index: 8;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.45fr) minmax(170px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 10px clamp(14px, 2vw, 26px);
+  background: linear-gradient(180deg, #13372e, #0c261f);
+  border-bottom: 1px solid rgba(255, 214, 110, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.race-team {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.race-team .team-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.race-team-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.race-team-text small,
+.race-stat small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: rgba(255, 247, 232, 0.48);
+}
+
+.race-team-text strong {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.race-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 247, 232, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-meta b {
+  font-size: 14.5px;
+  color: var(--cream);
+}
+
+.progress-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(4, 16, 13, 0.65);
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--team, #f5b942), #ffe6a4);
+  transition: width 0.14s linear;
+}
+
+.progress-dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #0b241e;
+  transform: translate(-50%, -50%);
+  transition: left 0.14s linear;
+  z-index: 1;
+}
+
+.progress-dot.is-mine {
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 0 2px #fff7e8, 0 0 12px rgba(255, 255, 255, 0.4);
+  z-index: 2;
+}
+
+.race-stats {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.race-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.race-stat strong {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.race-stat-place strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+}
+
+.race-exit {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+/* ---------- Panggung ---------- */
+.race-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #2a744d;
+}
+
+#race-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Klasemen */
+.standings {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 212px;
+  padding: 9px 9px 7px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 247, 232, 0.14);
+  background: rgba(8, 29, 23, 0.84);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.25s ease;
+}
+
+.standings-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255, 247, 232, 0.52);
+}
+
+.standings-title small {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255, 247, 232, 0.36);
+}
+
+#standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.standing-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 247, 232, 0.82);
+  transition: background 0.2s ease;
+}
+
+.standing-row.is-mine {
+  background: rgba(255, 214, 110, 0.15);
+  color: #fff7e8;
+}
+
+.standing-rank {
+  flex: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: rgba(255, 247, 232, 0.55);
+}
+
+.standing-row.is-mine .standing-rank {
+  color: var(--gold-bright);
+}
+
+.standing-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.standing-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.standing-pts {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.standing-pts small {
+  margin-left: 2px;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: rgba(255, 247, 232, 0.45);
+}
+
+/* Countdown */
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(6, 22, 18, 0.72), rgba(6, 22, 18, 0.2) 58%, transparent 78%);
+}
+
+.countdown-sub {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(130px, 20vw, 220px);
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  text-shadow: 0 10px 0 rgba(8, 28, 22, 0.6), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.countdown-num.is-go {
+  color: var(--gold-bright);
+}
+
+.countdown-num.is-word {
+  font-size: clamp(84px, 13vw, 150px);
+}
+
+.countdown-num.pop {
+  animation: countPop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.countdown-tip {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 247, 232, 0.12);
+  background: rgba(7, 24, 19, 0.62);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 247, 232, 0.84);
+}
+
+/* Kilat FINISH */
+.finish-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: clamp(110px, 18vw, 210px);
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  text-shadow: 0 8px 0 #0c251e, 0 20px 60px rgba(0, 0, 0, 0.55);
+  background: radial-gradient(ellipse at center, rgba(8, 28, 22, 0.48), transparent 66%);
+  animation: finishIn 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Banner boost */
+.boost-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: calc(100% - 24px);
+  padding: 8px 18px 8px 9px;
+  border-radius: 16px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, rgba(16, 44, 37, 0.96), rgba(9, 28, 23, 0.96));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 30px rgba(245, 185, 66, 0.22);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  animation: bannerIn 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.boost-bolt {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--gold);
+  color: #17251f;
+  display: grid;
+  place-items: center;
+}
+
+.boost-bolt svg {
+  width: 21px;
+  height: 21px;
+}
+
+.boost-banner > div {
+  min-width: 0;
+}
+
+.boost-banner small {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.boost-banner strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Umpan berita */
+.race-feed {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(330px, 48vw);
+  pointer-events: none;
+}
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 247, 232, 0.14);
+  background: rgba(8, 29, 23, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--cream);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: feedIn 0.25s ease both;
+}
+
+.feed-item.is-warn {
+  border-color: rgba(240, 101, 61, 0.6);
+  background: rgba(52, 20, 12, 0.9);
+  color: #ffd9c9;
+}
+
+.feed-item.is-gold {
+  border-color: rgba(245, 185, 66, 0.62);
+  color: #ffe9b9;
+}
+
+.feed-item.is-good {
+  border-color: rgba(53, 185, 123, 0.55);
+  color: #c5f5dc;
+}
+
+.feed-item.is-leaving {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ---------- Dock kendali ---------- */
+.race-dock {
+  position: relative;
+  z-index: 8;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 268px) minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 11px clamp(14px, 2vw, 26px);
+  border-top: 1px solid rgba(255, 214, 110, 0.18);
+  background: linear-gradient(180deg, #0f2d25, #091d18);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.dock-self {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dock-self-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.horse-num {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--team, #f5b942);
+  color: #17251f;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.dock-self-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.dock-self-text strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-self-text small {
+  font-size: 10px;
+  color: rgba(255, 247, 232, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter-label {
+  flex: 0 0 56px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: rgba(255, 247, 232, 0.45);
+}
+
+.meter {
+  flex: 1;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 247, 232, 0.06);
+  background: rgba(3, 14, 11, 0.7);
+}
+
+.meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #37c48a, #8cf0bf);
+  transition: width 0.1s linear;
+}
+
+.meter-speed i {
+  width: 0%;
+  background: linear-gradient(90deg, #f5b942, #ffe3a1);
+}
+
+.meter-row.is-low .meter-stamina i {
+  background: linear-gradient(90deg, #e4572e, #ff9a76);
+}
+
+.meter-row.is-sprinting .meter-speed i {
+  background: linear-gradient(90deg, #35b97b, #c8ffe3);
+}
+
+.meter-row b {
+  flex: 0 0 42px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 247, 232, 0.8);
+  white-space: nowrap;
+}
+
+/* Sinergi tim */
+.dock-team {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 13px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 247, 232, 0.09);
+  background: rgba(255, 247, 232, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dock-team.is-ready {
+  border-color: rgba(245, 185, 66, 0.65);
+  background: rgba(245, 185, 66, 0.09);
+  animation: readyPulse 1.3s ease-in-out infinite;
+}
+
+.dock-team.is-boost {
+  border-color: rgba(53, 185, 123, 0.7);
+  box-shadow: 0 0 24px rgba(53, 185, 123, 0.22);
+}
+
+.synergy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 247, 232, 0.55);
+}
+
+.synergy-title {
+  white-space: nowrap;
+}
+
+.synergy-title i {
+  margin-left: 4px;
+  font-style: normal;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.synergy-head b {
+  min-width: 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(255, 247, 232, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.synergy-bar {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 247, 232, 0.08);
+  background: rgba(3, 14, 11, 0.72);
+}
+
+.synergy-bar > i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--team, #f5b942), var(--team-light, #ffe3a1));
+  transition: width 0.12s linear;
+}
+
+.dock-team.is-ready .synergy-bar > i {
+  background: linear-gradient(90deg, var(--team, #f5b942), #fff3c9, var(--team, #f5b942));
+  background-size: 200% 100%;
+  animation: shine 1.2s linear infinite;
+}
+
+.synergy-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(7, 24, 19, 0.55) calc(25% - 1px) 25%);
+}
+
+.synergy-hint {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 247, 232, 0.52);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-team.is-ready .synergy-hint {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* Tombol kendali */
+.dock-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.stride-pad,
+.action-pad {
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  position: relative;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 247, 232, 0.16);
+  background: linear-gradient(180deg, rgba(255, 247, 232, 0.1), rgba(255, 247, 232, 0.04));
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  border-color: rgba(255, 247, 232, 0.32);
+}
+
+.ctrl-btn:active,
+.ctrl-btn.is-pressed {
+  transform: translateY(2px) scale(0.97);
+}
+
+.ctrl-stride {
+  width: 94px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.ctrl-arrow {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.ctrl-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.05;
+}
+
+.ctrl-copy b {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ctrl-copy small {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(255, 247, 232, 0.5);
+}
+
+.ctrl-btn kbd {
+  font-size: 9px;
+  padding: 2px 5px;
+}
+
+.ctrl-stride.is-pressed {
+  border-color: rgba(245, 185, 66, 0.68);
+  background: linear-gradient(180deg, rgba(245, 185, 66, 0.32), rgba(245, 185, 66, 0.12));
+}
+
+.ctrl-stride.is-wrong {
+  animation: shake 0.28s;
+  border-color: #f0653d;
+  background: rgba(240, 101, 61, 0.25);
+}
+
+.ctrl-sprint {
+  padding: 0 13px;
+  border-color: rgba(53, 185, 123, 0.38);
+  background: linear-gradient(180deg, rgba(53, 185, 123, 0.24), rgba(53, 185, 123, 0.07));
+}
+
+.ctrl-sprint.is-pressed,
+.ctrl-sprint.is-held {
+  border-color: #6fe3a8;
+  background: linear-gradient(180deg, rgba(53, 185, 123, 0.5), rgba(53, 185, 123, 0.17));
+  box-shadow: 0 0 22px rgba(53, 185, 123, 0.25);
+}
+
+.ctrl-sprint.is-empty {
+  border-color: rgba(240, 101, 61, 0.55);
+  background: rgba(240, 101, 61, 0.15);
+}
+
+.ctrl-boost {
+  border-color: rgba(255, 247, 232, 0.12);
+  background: rgba(255, 247, 232, 0.045);
+  color: rgba(255, 247, 232, 0.42);
+}
+
+.ctrl-boost:disabled {
+  cursor: not-allowed;
+  opacity: 0.76;
+}
+
+.ctrl-boost.is-ready {
+  border-color: #fff0c2;
+  background: linear-gradient(180deg, #ffd978, #f0a82e);
+  color: #17251f;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.2), 0 0 26px rgba(245, 185, 66, 0.4);
+  animation: readyPulse 1.2s ease-in-out infinite;
+}
+
+.ctrl-boost.is-ready .ctrl-copy small {
+  color: rgba(23, 37, 31, 0.65);
+}
+
+.ctrl-boost.is-ready kbd {
+  border-color: transparent;
+  background: #17251f;
+  color: var(--gold-soft);
+  box-shadow: none;
+}
+
+.ctrl-boost.is-pressed {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* ---------- Animasi khusus balapan ---------- */
+@keyframes countPop {
+  0% { opacity: 0; transform: scale(0.5) rotate(-4deg); }
+  65% { opacity: 1; transform: scale(1.08) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes finishIn {
+  0% { opacity: 0; transform: scale(0.55) rotate(-3deg); letter-spacing: 0.14em; }
+  60% { opacity: 1; transform: scale(1.06) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes bannerIn {
+  from { opacity: 0; transform: translate(-50%, -14px) scale(0.86); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes feedIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.3), 0 0 22px rgba(245, 185, 66, 0.22); }
+  50% { box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.12), 0 0 32px rgba(245, 185, 66, 0.42); }
+}
+
+@keyframes shine {
+  from { background-position: 200% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* ---------- Responsif HUD & dock ---------- */
+@media (max-width: 1080px) {
+  .race-dock {
+    grid-template-columns: minmax(190px, 226px) minmax(160px, 1fr) auto;
+    gap: 12px;
+  }
+  .ctrl-stride {
+    width: 84px;
+  }
+  .dock-controls {
+    gap: 6px;
+  }
+  .stride-pad,
+  .action-pad {
+    gap: 6px;
+  }
+  .ctrl-btn {
+    padding: 0 10px;
+  }
+  .ctrl-btn kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .race-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 8px 14px 9px;
+  }
+  .race-team {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .race-stats {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 12px;
+  }
+  .race-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-meta {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 3px;
+  }
+  .progress-track {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+  }
+  .race-team .team-crest {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+  .race-team-text strong {
+    font-size: 13px;
+  }
+  .race-stat strong {
+    font-size: 12.5px;
+  }
+  .race-stat-place strong {
+    font-size: 23px;
+  }
+  .race-exit {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .race-dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-areas:
+      'self team'
+      'controls controls';
+    gap: 7px 10px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .dock-self {
+    grid-area: self;
+    gap: 4px;
+  }
+  .dock-team {
+    grid-area: team;
+    padding: 6px 9px 7px;
+  }
+  .dock-controls {
+    grid-area: controls;
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+  .stride-pad {
+    flex: 1 1 0;
+    gap: 6px;
+  }
+  .action-pad {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    height: 52px;
+    border-radius: 13px;
+  }
+  .ctrl-stride {
+    flex: 1 1 0;
+    width: auto;
+    justify-content: center;
+  }
+  .ctrl-sprint,
+  .ctrl-boost {
+    padding: 0 11px;
+  }
+  .synergy-hint {
+    display: none;
+  }
+  .synergy-head {
+    font-size: 8.5px;
+    gap: 6px;
+  }
+  .synergy-head b {
+    font-size: 8.5px;
+  }
+  .synergy-bar {
+    height: 12px;
+  }
+  .dock-self-text strong {
+    font-size: 11.5px;
+  }
+  .dock-self-text small {
+    font-size: 9px;
+  }
+  .horse-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 18px;
+  }
+  .meter-label {
+    flex-basis: 48px;
+    font-size: 7.5px;
+  }
+  .meter-row b {
+    flex-basis: 38px;
+    font-size: 9px;
+  }
+
+  .standings {
+    top: 8px;
+    right: 8px;
+    width: 132px;
+    padding: 6px 6px 5px;
+    border-radius: 12px;
+  }
+  .standings-title {
+    padding-bottom: 3px;
+    font-size: 8px;
+  }
+  .standings-title small {
+    display: none;
+  }
+  .standing-row {
+    gap: 4px;
+    padding: 3px 4px;
+    font-size: 9.5px;
+    border-radius: 7px;
+  }
+  .standing-rank {
+    flex-basis: 10px;
+    font-size: 12px;
+  }
+  .standing-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .standing-pts small {
+    display: none;
+  }
+  .race-feed {
+    top: 8px;
+    left: 8px;
+    max-width: min(240px, 44vw);
+    gap: 5px;
+  }
+  .feed-item {
+    padding: 6px 9px;
+    font-size: 10.5px;
+    border-radius: 10px;
+  }
+  .boost-banner {
+    top: 8px;
+    padding: 6px 13px 6px 7px;
+    gap: 8px;
+    border-radius: 13px;
+  }
+  .boost-bolt {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .boost-banner strong {
+    font-size: 11.5px;
+  }
+  .countdown-tip {
+    font-size: 11px;
+    padding: 7px 12px;
+  }
+  .countdown-sub {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .race-feed {
+    max-width: 46vw;
+  }
+  .feed-item {
+    font-size: 10px;
+  }
+  .dock-self-head {
+    gap: 6px;
+  }
+  .ctrl-copy b {
+    font-size: 11px;
+  }
+  .ctrl-copy small {
+    font-size: 8.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ctrl-arrow {
+    display: none;
+  }
+  .ctrl-sprint,
+  .ctrl-boost {
+    padding: 0 8px;
+  }
+  .action-pad {
+    gap: 4px;
+  }
+  .dock-controls {
+    gap: 4px;
+  }
+  .stride-pad {
+    gap: 4px;
+  }
+  .standings {
+    width: 118px;
+  }
+}
+
+/* Layar pendek (HP landscape) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .race-top {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .race-dock {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 6px 10px;
+  }
+  .ctrl-btn {
+    height: 46px;
+  }
+  .synergy-hint {
+    display: none;
+  }
+  .dock-self .meter-row:nth-of-type(3) {
+    display: none;
+  }
+}

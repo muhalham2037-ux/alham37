@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pacu Kuda — Balap Kuda Co-op Lintasan Nusantara</title>
+  <meta name="description" content="Pacu Kuda: game balap kuda co-op multiplayer bertema Nusantara. Ajak teman satu tim, atur ritme lari, sprint, dan lepaskan Serangan Beregu untuk juara!">
+  <meta name="theme-color" content="#0b241e">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Ikon SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-horseshoe" viewBox="0 0 48 48">
+        <path d="M13 37C4 28 5 13 17 6.5C25 2.5 35 4.5 41 13.5C47 22.5 44.5 31.5 36 37.5" fill="none" stroke="currentColor" stroke-width="6.4" stroke-linecap="round"/>
+        <circle cx="11.5" cy="24" r="1.7" fill="#0b241e" opacity=".55"/>
+        <circle cx="17.5" cy="11.5" r="1.7" fill="#0b241e" opacity=".55"/>
+        <circle cx="37.5" cy="22" r="1.7" fill="#0b241e" opacity=".55"/>
+        <circle cx="31.5" cy="11" r="1.7" fill="#0b241e" opacity=".55"/>
+        <path d="M24 17.2l2.2 4.4 4.9.7-3.5 3.4.8 4.8-4.4-2.3-4.4 2.3.8-4.8-3.5-3.4 4.9-.7z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sound-on" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM15.5 9a4.2 4.2 0 010 6M18.2 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sound-off" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M5 20c.7-4 3.4-6 7-6s6.3 2 7 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8.5" y="8.5" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M15.5 8.5V6.8a2 2 0 00-2-2H6.8a2 2 0 00-2 2v6.7a2 2 0 002 2h1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8.2 10.9l7.1-3.8M8.2 13.1l7.1 3.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M6 21V4m0 1c4-3 8 3 12 0v9c-4 3-8-3-12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2.5L5 13.5h6l-1 8 8-11.5h-6z" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M2.8 19.5c.6-3.4 3-5.2 6.2-5.2s5.6 1.8 6.2 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M15.5 5.8a3 3 0 010 5.6M17.3 14.7c2.2.5 3.6 2.1 4 4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M7 10h2m2 0h2m2 0h2M7 14h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v1.5A3 3 0 008 10.5M16 6h3v1.5a3 3 0 01-3 3M12 13v4m-3.5 3h7m-5 0l.5-3h2l.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="app">
+    <!-- ================= BERANDA ================= -->
+    <section id="screen-home" class="screen home-screen">
+      <div class="hero-wrap">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <header class="site-nav">
+          <a class="brand" href="#top" aria-label="Pacu Kuda — beranda">
+            <span class="brand-mark"><svg><use href="#i-horseshoe"/></svg></span>
+            <span class="brand-text"><strong>PACU KUDA</strong><small>LINTASAN NUSANTARA</small></span>
+          </a>
+          <nav class="site-nav-links" aria-label="Navigasi utama">
+            <a href="#fitur">Keunggulan</a>
+            <a href="#cara-bermain">Cara Bermain</a>
+            <button class="icon-btn sound-toggle" id="sound-home" type="button" aria-label="Atur suara">
+              <svg class="ico-on"><use href="#i-sound-on"/></svg>
+              <svg class="ico-off"><use href="#i-sound-off"/></svg>
+            </button>
+          </nav>
+        </header>
+
+        <div class="hero-inner" id="top">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> MULTIPLAYER CO-OP · 2–8 PEMAIN</div>
+            <h1 class="hero-title">
+              <span>Satu Tim.</span>
+              <span>Dua Kuda.</span>
+              <em>Satu Garis Finis.</em>
+            </h1>
+            <p class="hero-lead">
+              Ajak temanmu bertandem dalam balapan kuda paling seru di Nusantara.
+              Atur ritme lari, jaga kekompakan, lalu lepaskan <strong>Serangan Beregu</strong> untuk menyabet juara!
+            </p>
+            <ul class="hero-perks">
+              <li><svg><use href="#i-users"/></svg> Co-op 2 pemain per tim</li>
+              <li><svg><use href="#i-share"/></svg> Cukup bagikan kode room</li>
+              <li><svg><use href="#i-key"/></svg> Main di HP &amp; laptop</li>
+            </ul>
+          </div>
+
+          <div class="play-card" id="play-card">
+            <div class="play-card-head">
+              <span class="card-kicker">SIAP KE GARIS START?</span>
+              <h2>Mulai Balapan</h2>
+            </div>
+
+            <label class="field-label" for="nickname">Nama Joki</label>
+            <div class="input-wrap">
+              <svg class="input-ico"><use href="#i-user"/></svg>
+              <input id="nickname" type="text" maxlength="16" placeholder="Contoh: Joko Kilat" autocomplete="off" spellcheck="false" aria-describedby="name-hint">
+            </div>
+            <p class="field-hint" id="name-hint">Nama ini muncul di atas kudamu. Maksimal 16 karakter.</p>
+
+            <button id="btn-create" class="btn btn-primary btn-lg btn-block" type="button">
+              <span>Buat Room Baru</span>
+              <svg class="btn-ico"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button id="btn-single" class="btn btn-outline btn-lg btn-block" type="button">
+              <span>🎮 Main Sendiri vs Bot</span>
+              <svg class="btn-ico"><use href="#i-arrow-right"/></svg>
+            </button>
+
+            <div class="or-divider"><span>atau gabung bareng teman</span></div>
+
+            <div class="join-row">
+              <input id="join-code" class="code-input" type="text" maxlength="4" placeholder="KODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode room 4 huruf">
+              <button id="btn-join" class="btn btn-outline btn-lg" type="button">Gabung</button>
+            </div>
+
+            <div class="play-note">
+              <span class="mini-dot"></span>
+              Room otomatis membagi pemain ke tim berpasangan. Slot kosong diisi bot saat balapan dimulai.
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>4 TIM</span><i>◆</i><span>8 KUDA</span><i>◆</i><span>900 METER</span><i>◆</i><span>SATU KODE ROOM</span><i>◆</i><span>SERANGAN BEREGU</span><i>◆</i><span>CO-OP BENERAN</span><i>◆</i>
+            <span>4 TIM</span><i>◆</i><span>8 KUDA</span><i>◆</i><span>900 METER</span><i>◆</i><span>SATU KODE ROOM</span><i>◆</i><span>SERANGAN BEREGU</span><i>◆</i><span>CO-OP BENERAN</span><i>◆</i>
+          </div>
+        </div>
+      </div>
+
+    <!-- ================= FITUR ================= -->
+    <section id="fitur" class="home-section features-section">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-dark">KENAPA SERU?</span>
+            <h2 class="section-title">Bukan sekadar balapan kuda biasa.</h2>
+          </div>
+          <p class="section-lead">Kalian satu tim, satu nasib. Dua kuda berbagi poin, Sinergi, dan kemenangan.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-ico ico-gold"><svg><use href="#i-users"/></svg></div>
+            <span class="feature-num">01</span>
+            <h3>Co-op Beneran</h3>
+            <p>Dua pemain dalam satu tim, masing-masing mengendarai satu kuda. Poin tim adalah jumlah posisi finis kalian berdua — jadi keduanya harus sampai garis finis dengan baik.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-ico ico-coral"><svg><use href="#i-bolt"/></svg></div>
+            <span class="feature-num">02</span>
+            <h3>Serangan Beregu</h3>
+            <p>Berkudalah berdekatan dengan partner (maksimal 14 meter) untuk mengisi meter Sinergi. Begitu penuh, tekan <kbd>F</kbd> dan kedua kuda melesat bersama!</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-ico ico-blue"><svg><use href="#i-share"/></svg></div>
+            <span class="feature-num">03</span>
+            <h3>Room Pakai Kode</h3>
+            <p>Buat room, bagikan empat huruf ke temanmu, dan mereka langsung bisa ikut dari HP atau laptop. Tidak perlu install apa-apa.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-ico ico-green"><svg><use href="#i-trophy"/></svg></div>
+            <span class="feature-num">04</span>
+            <h3>Bot Siap Melengkapi</h3>
+            <p>Belum cukup pemain? Slot kosong otomatis diisi bot dengan tiga tingkat kesulitan. Berdua pun sudah bisa seru-seruan melawan tim bot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA BERMAIN ================= -->
+    <section id="cara-bermain" class="home-section howto-section">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow-dark">CARA BERMAIN</span>
+            <h2 class="section-title">Gampang dipelajari, seru buat dikuasai.</h2>
+          </div>
+          <p class="section-lead">Empat hal ini saja yang perlu kalian kuasai sebelum lampu start menyala.</p>
+        </div>
+
+        <div class="howto-grid">
+          <article class="howto-step">
+            <span class="step-label">LANGKAH 01</span>
+            <h3>Kumpulkan Tim</h3>
+            <p>Buat room dan bagikan kodenya. Pemain baru otomatis masuk ke tim yang masih punya slot. Klik tim lain di lobby kalau mau bertukar pasangan.</p>
+          </article>
+          <article class="howto-step">
+            <span class="step-label">LANGKAH 02</span>
+            <h3>Jaga Ritme Lari</h3>
+            <p>Tekan <kbd>A</kbd> dan <kbd>D</kbd> (atau tombol <b>KIRI</b> / <b>KANAN</b>) secara bergantian. Dua tekanan dengan tombol yang sama bikin kuda keseleo dan melambat.</p>
+          </article>
+          <article class="howto-step">
+            <span class="step-label">LANGKAH 03</span>
+            <h3>Atur Stamina</h3>
+            <p>Tahan <kbd>SPASI</kbd> untuk sprint kencang. Stamina terus terkuras selama sprint; kalau habis, kuda ngos-ngosan sejenak. Lepas, tarik napas, lalu sprint lagi.</p>
+          </article>
+          <article class="howto-step">
+            <span class="step-label">LANGKAH 04</span>
+            <h3>Serang Bareng</h3>
+            <p>Jaga jarak dengan partner maksimal 14 m agar Sinergi terisi. Saat penuh, tekan <kbd>F</kbd> untuk <strong>Serangan Beregu</strong>: dua kuda mendapat sprint emas sekaligus.</p>
+          </article>
+        </div>
+
+        <div class="controls-showcase">
+          <div class="control-card">
+            <div class="control-keys">
+              <div class="key-group"><span class="keycap">A</span><span class="key-or">/</span><span class="keycap">D</span></div>
+              <div><strong>Ritme Gallop</strong><small>Tekan bergantian, makin rapat makin kencang.</small></div>
+            </div>
+            <div class="control-keys">
+              <div class="key-group"><span class="keycap keycap-wide">SPASI</span></div>
+              <div><strong>Sprint</strong><small>Tahan untuk memacu kuda, lepaskan untuk mengisi stamina.</small></div>
+            </div>
+            <div class="control-keys">
+              <div class="key-group"><span class="keycap">F</span></div>
+              <div><strong>Serangan Beregu</strong><small>Aktif saat Sinergi tim sudah 100%.</small></div>
+            </div>
+            <div class="control-touch">
+              <span class="touch-pill">📱 Di HP?</span>
+              <p>Semua tombol tersedia di layar sentuh bagian bawah. Gunakan dua jempol untuk ritme KIRI–KANAN.</p>
+            </div>
+          </div>
+          <div class="score-card">
+            <span class="eyebrow eyebrow-gold">CARA MENANG</span>
+            <h3>Poin kecil, juara besar.</h3>
+            <p>Setiap kuda mendapat poin sesuai posisi finisnya (finis ke-1 = 1 poin, ke-2 = 2 poin, dan seterusnya). Poin kedua kuda dijumlahkan.</p>
+            <div class="score-example">
+              <div class="score-team win">
+                <span class="score-badge">CONTOH</span>
+                <strong>Tim A</strong>
+                <div class="score-chips"><span>#1</span><span>#4</span></div>
+                <b>5 poin</b>
+                <em>Juara!</em>
+              </div>
+              <div class="score-vs">VS</div>
+              <div class="score-team">
+                <strong>Tim B</strong>
+                <div class="score-chips"><span>#2</span><span>#5</span></div>
+                <b>7 poin</b>
+                <em>Peringkat 2</em>
+              </div>
+            </div>
+            <p class="score-note">Kalau poin tim sama, posisi finis terbaik yang menentukan. Jadi bantu partner tetap dekat dan kompak, ya!</p>
+          </div>
+        </div>
+
+        <div class="howto-cta">
+          <div>
+            <h3>Siap mencetak sejarah di Lintasan Nusantara?</h3>
+            <p>Buat room sekarang dan tantang temanmu!</p>
+          </div>
+          <button id="btn-howto-create" class="btn btn-primary btn-lg" type="button">
+            <span>Buat Room Baru</span>
+            <svg class="btn-ico"><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="brand brand-footer">
+          <span class="brand-mark"><svg><use href="#i-horseshoe"/></svg></span>
+          <span class="brand-text"><strong>PACU KUDA</strong><small>LINTASAN NUSANTARA</small></span>
+        </div>
+        <p>Dibuat untuk seru-seruan bareng teman. Satu tim, dua kuda, satu garis finis. 🇮🇩</p>
+        <span class="footer-copy">© <span id="footer-year">2026</span> Pacu Kuda</span>
+      </div>
+    </footer>
+    </section>
+  </main>
+
+  <!-- ================= LOBBY ================= -->
+  <section id="screen-lobby" class="screen lobby-screen hidden" aria-label="Ruang tunggu">
+    <div class="lobby-bg" aria-hidden="true"></div>
+    <header class="sub-nav">
+      <button class="brand brand-as-btn" id="lobby-brand" type="button" aria-label="Kembali ke beranda">
+        <span class="brand-mark"><svg><use href="#i-horseshoe"/></svg></span>
+        <span class="brand-text"><strong>PACU KUDA</strong><small>LINTASAN NUSANTARA</small></span>
+      </button>
+      <div class="sub-nav-actions">
+        <button class="btn btn-chip sound-toggle" id="lobby-sound" type="button" aria-label="Atur suara">
+          <svg class="ico-on"><use href="#i-sound-on"/></svg>
+          <svg class="ico-off"><use href="#i-sound-off"/></svg>
+          <span class="sound-label">Suara</span>
+        </button>
+        <button class="btn btn-chip" id="lobby-howto" type="button"><svg><use href="#i-key"/></svg> Cara Bermain</button>
+        <button class="btn btn-chip btn-chip-danger" id="btn-leave-lobby" type="button"><svg><use href="#i-x"/></svg> Keluar</button>
+      </div>
+    </header>
+
+    <main class="lobby-main">
+      <div class="lobby-heading">
+        <div class="lobby-heading-copy">
+          <span class="eyebrow eyebrow-gold">RUANG TUNGGU</span>
+          <h1>Pilih tim, lalu <em>gas pol!</em></h1>
+          <p>Klik tim lain untuk pindah. Dua pemain dalam satu tim jadi tandem co-op — slot kosong otomatis diisi bot saat balapan dimulai.</p>
+        </div>
+        <div class="room-box">
+          <div class="room-box-top">
+            <span>KODE ROOM</span>
+            <span class="room-live"><i></i> Live</span>
+          </div>
+          <div class="room-code" id="lobby-code">----</div>
+          <div class="room-actions">
+            <button id="btn-copy-code" class="btn btn-mini btn-gold-soft" type="button"><svg><use href="#i-copy"/></svg> Salin Kode</button>
+            <button id="btn-copy-link" class="btn btn-mini" type="button"><svg><use href="#i-share"/></svg> Salin Tautan</button>
+            <button id="btn-share" class="btn btn-mini" type="button"><svg><use href="#i-share"/></svg> Bagikan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-layout">
+        <div id="teams-grid" class="teams-grid" aria-live="polite"></div>
+
+        <aside class="lobby-side">
+          <div class="side-panel">
+            <div class="side-title">
+              <span>Pengaturan Balapan</span>
+              <span class="badge-host hidden" id="host-badge">HOST</span>
+            </div>
+            <label class="field-label">Kesulitan Bot</label>
+            <div class="segmented" id="difficulty-control" role="radiogroup" aria-label="Tingkat kesulitan bot">
+              <button type="button" data-diff="santai" role="radio" aria-checked="false">Santai</button>
+              <button type="button" data-diff="seimbang" role="radio" aria-checked="true" class="is-active">Seimbang</button>
+              <button type="button" data-diff="lincah" role="radio" aria-checked="false">Lincah</button>
+            </div>
+            <p class="diff-desc" id="difficulty-desc">Bot cukup lincah. Andalkan kerja sama tim untuk menang.</p>
+            <div class="side-divider"></div>
+            <div class="lobby-meta">
+              <div><small>PEMAIN</small><strong id="lobby-players">1 / 8</strong></div>
+              <div><small>JARAK</small><strong>900 m</strong></div>
+              <div><small>TIM</small><strong>4 tim</strong></div>
+            </div>
+          </div>
+
+          <div class="side-panel side-tip">
+            <div class="side-title"><span>Tips Cepat</span></div>
+            <ul class="tip-list">
+              <li><kbd>A</kbd><kbd>D</kbd> <span>Tekan bergantian untuk memacu kuda.</span></li>
+              <li><kbd>SPASI</kbd> <span>Tahan untuk sprint, lepas untuk isi stamina.</span></li>
+              <li><kbd>F</kbd> <span>Serangan Beregu saat Sinergi 100%.</span></li>
+            </ul>
+          </div>
+
+          <button id="btn-start" class="btn btn-primary btn-xl btn-block" type="button">
+            <span>Mulai Balapan</span>
+            <svg class="btn-ico"><use href="#i-flag"/></svg>
+          </button>
+          <div id="lobby-waiting" class="waiting-note hidden"><span class="spinner"></span> Menunggu host memulai balapan...</div>
+          <p class="lobby-footnote">Host bisa memulai kapan saja. Slot yang masih kosong akan diisi bot.</p>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================= BALAPAN ================= -->
+  <section id="screen-race" class="screen race-screen hidden" aria-label="Balapan">
+    <header class="race-top">
+      <div class="race-team">
+        <span class="team-crest" id="race-team-crest">K</span>
+        <div class="race-team-text">
+          <small>TIM KAMU</small>
+          <strong id="race-team-name">Tim Kencana</strong>
+        </div>
+      </div>
+
+      <div class="race-progress">
+        <div class="progress-meta">
+          <span><b id="race-distance">0</b> m</span>
+          <span id="race-distance-total">900 m</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="race-progress-fill"></div>
+          <div class="progress-markers" id="race-markers"></div>
+        </div>
+      </div>
+
+      <div class="race-stats">
+        <div class="race-stat">
+          <small>WAKTU</small>
+          <strong id="race-time">00:00.0</strong>
+        </div>
+        <div class="race-stat race-stat-place">
+          <small>POSISI</small>
+          <strong id="race-place">#1</strong>
+        </div>
+        <button id="btn-leave-race" class="icon-btn race-exit" type="button" aria-label="Keluar dari balapan" title="Keluar dari balapan">
+          <svg><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="race-stage" id="race-stage">
+      <canvas id="race-canvas"></canvas>
+
+      <aside class="standings" id="standings" aria-label="Klasemen tim">
+        <div class="standings-title"><span>KLASEMEN TIM</span><small>poin</small></div>
+        <ol id="standings-list"></ol>
+      </aside>
+
+      <div id="countdown" class="countdown hidden" aria-live="assertive">
+        <div class="countdown-sub" id="countdown-sub">SIAPKAN RITMEMU</div>
+        <div class="countdown-num" id="countdown-num">3</div>
+        <div class="countdown-tip" id="countdown-tip">Tekan A dan D bergantian setelah GO!</div>
+      </div>
+
+      <div id="finish-flash" class="finish-flash hidden">FINISH!</div>
+
+      <div id="boost-banner" class="boost-banner hidden">
+        <span class="boost-bolt"><svg><use href="#i-bolt"/></svg></span>
+        <div>
+          <small>SERANGAN BEREGU!</small>
+          <strong id="boost-banner-text">Tim Kencana melesat!</strong>
+        </div>
+      </div>
+
+      <div id="race-feed" class="race-feed" aria-live="polite"></div>
+    </div>
+
+    <footer class="race-dock">
+      <div class="dock-self">
+        <div class="dock-self-head">
+          <span class="horse-num" id="dock-number">1</span>
+          <div class="dock-self-text">
+            <strong id="dock-name">Joko</strong>
+            <small id="dock-partner">Partner: menunggu...</small>
+          </div>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">STAMINA</span>
+          <div class="meter meter-stamina"><i id="stamina-fill"></i></div>
+          <b id="stamina-text">100</b>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">KECEPATAN</span>
+          <div class="meter meter-speed"><i id="speed-fill"></i></div>
+          <b id="speed-text">0 km/j</b>
+        </div>
+      </div>
+
+      <div class="dock-team" id="dock-team">
+        <div class="synergy-head">
+          <span class="synergy-title">SINERGI TIM <i id="synergy-percent">0%</i></span>
+          <b id="synergy-gap">Jarak partner: -- m</b>
+        </div>
+        <div class="synergy-bar" id="synergy-bar">
+          <i id="synergy-fill"></i>
+          <div class="synergy-ticks"></div>
+        </div>
+        <p class="synergy-hint" id="synergy-hint">Berkuda berdekatan (maks. 14 m) dengan partner untuk mengisi Sinergi.</p>
+      </div>
+
+      <div class="dock-controls">
+        <div class="stride-pad">
+          <button id="btn-left" class="ctrl-btn ctrl-stride" type="button" aria-label="Langkah kiri (tombol A)">
+            <span class="ctrl-arrow">◀</span>
+            <span class="ctrl-copy"><b>KIRI</b><kbd>A</kbd></span>
+          </button>
+          <button id="btn-right" class="ctrl-btn ctrl-stride" type="button" aria-label="Langkah kanan (tombol D)">
+            <span class="ctrl-arrow">▶</span>
+            <span class="ctrl-copy"><b>KANAN</b><kbd>D</kbd></span>
+          </button>
+        </div>
+        <div class="action-pad">
+          <button id="btn-sprint" class="ctrl-btn ctrl-sprint" type="button" aria-label="Sprint (tahan Spasi)">
+            <span class="ctrl-copy"><b>PACU</b><small>tahan</small></span>
+            <kbd>SPASI</kbd>
+          </button>
+          <button id="btn-boost" class="ctrl-btn ctrl-boost" type="button" aria-label="Serangan Beregu (tombol F)" disabled>
+            <span class="ctrl-copy"><b>SERANG</b><small>beregu</small></span>
+            <kbd>F</kbd>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="results-overlay" class="results-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="results-card">
+        <div class="results-head">
+          <span class="eyebrow eyebrow-gold">HASIL BALAPAN</span>
+          <h2 id="results-title">Tim Kencana Juara!</h2>
+          <p id="results-subtitle">Balapan sengit! Berikut klasemen akhir tim.</p>
+        </div>
+        <div class="results-podium" id="results-podium"></div>
+        <div class="results-actions">
+          <button id="btn-rematch" class="btn btn-primary btn-lg" type="button">
+            <span>Main Lagi</span>
+            <svg class="btn-ico"><use href="#i-arrow-right"/></svg>
+          </button>
+          <button id="btn-lobby" class="btn btn-outline btn-lg" type="button">Kembali ke Lobby</button>
+          <button id="btn-copy-result" class="btn btn-ghost btn-lg" type="button"><svg><use href="#i-copy"/></svg> Salin Hasil</button>
+        </div>
+        <p class="results-note" id="results-note">Semua pemain bisa memulai ulang. Kembali ke lobby untuk mengatur tim atau kesulitan bot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL: CARA BERMAIN ================= -->
+  <div id="howto-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Tutup"><svg><use href="#i-x"/></svg></button>
+      <span class="eyebrow eyebrow-gold">PANDUAN CEPAT</span>
+      <h2 id="howto-title">Cara Bermain</h2>
+      <div class="modal-steps">
+        <div class="modal-step"><span class="step-num">1</span><div><strong>Satu tim, dua kuda</strong><p>Kamu dan partner masing-masing mengendarai satu kuda. Poin tim = jumlah posisi finis kalian. Poin paling kecil jadi juara.</p></div></div>
+        <div class="modal-step"><span class="step-num">2</span><div><strong>Tekan KIRI–KANAN bergantian</strong><p>Gunakan <kbd>A</kbd> / <kbd>D</kbd> atau tombol layar. Jangan menekan sisi yang sama dua kali — kuda bisa keseleo!</p></div></div>
+        <div class="modal-step"><span class="step-num">3</span><div><strong>Tahan sprint, atur napas</strong><p>Tahan <kbd>SPASI</kbd> / tombol <b>PACU</b> untuk melesat. Stamina habis membuat kuda melambat sementara.</p></div></div>
+        <div class="modal-step"><span class="step-num">4</span><div><strong>Bangun Sinergi, serang bareng</strong><p>Tetap dekat dengan partner (maks. 14 m) agar Sinergi terisi. Saat 100%, tekan <kbd>F</kbd> / <kbd>SERANG</kbd> untuk sprint emas berdua!</p></div></div>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="button" data-close-modal>Paham, siap balapan!</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: KONFIRMASI KELUAR ================= -->
+  <div id="leave-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+    <div class="modal-backdrop" data-close-leave></div>
+    <div class="modal-card modal-card-sm">
+      <div class="leave-ico"><svg><use href="#i-flag"/></svg></div>
+      <h2 id="leave-title">Keluar dari balapan?</h2>
+      <p id="leave-text">Kuda kamu akan dilanjutkan oleh bot sampai garis finis. Kamu bisa bergabung lagi setelah balapan selesai.</p>
+      <div class="leave-actions">
+        <button id="btn-cancel-leave" class="btn btn-outline btn-lg" type="button">Tetap Balapan</button>
+        <button id="btn-confirm-leave" class="btn btn-danger btn-lg" type="button">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

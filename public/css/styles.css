@@ -1,0 +1,10 @@
+/* =========================================================
+   PACU KUDA — entri gaya utama.
+   Modul dipecah per area agar mudah dirawat; impor di sini.
+   ========================================================= */
+@import url('./base.css');
+@import url('./home.css');
+@import url('./content.css');
+@import url('./lobby.css');
+@import url('./race.css');
+@import url('./results.css');

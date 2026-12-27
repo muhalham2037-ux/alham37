@@ -1,0 +1,545 @@
+/* =========================================================
+   BERANDA — fitur, cara bermain, footer
+   ========================================================= */
+
+.home-section {
+  position: relative;
+  padding: clamp(58px, 8vw, 104px) var(--page-pad);
+}
+
+.section-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+.section-head > div {
+  min-width: 0;
+}
+
+.section-title {
+  margin: 10px 0 0;
+  max-width: 660px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--green-900);
+}
+
+.section-lead {
+  max-width: 350px;
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  line-height: 1.66;
+  font-weight: 500;
+  color: #4e645b;
+}
+
+/* ---------- Fitur ---------- */
+.features-section {
+  color: var(--ink);
+  background-color: #faf0dc;
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(240, 101, 61, 0.06) 0 5px, transparent 6px),
+    radial-gradient(circle at 64px 64px, rgba(18, 53, 44, 0.05) 0 5px, transparent 6px),
+    linear-gradient(180deg, #fbf3e2, #f6ead3);
+  background-size: 80px 80px, 80px 80px, 100% 100%;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  padding: 25px 23px 27px;
+  border-radius: 22px;
+  border: 1px solid rgba(18, 53, 44, 0.1);
+  background: rgba(255, 252, 244, 0.86);
+  box-shadow: 0 12px 30px rgba(18, 45, 35, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 185, 66, 0.6);
+  box-shadow: 0 22px 42px rgba(18, 45, 35, 0.12);
+}
+
+.feature-ico {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.feature-ico svg {
+  width: 25px;
+  height: 25px;
+}
+
+.ico-gold { background: #ffe9b7; color: #8c5a0f; }
+.ico-coral { background: #ffe0d5; color: #c54b28; }
+.ico-blue { background: #d8ebff; color: #1c6eb5; }
+.ico-green { background: #d4f3e3; color: #18845a; }
+
+.feature-num {
+  position: absolute;
+  top: 21px;
+  right: 23px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  color: rgba(18, 53, 44, 0.14);
+}
+
+.feature-card h3 {
+  margin: 0 0 9px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 27px;
+  letter-spacing: 0.025em;
+  color: var(--green-900);
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #52675e;
+}
+
+.feature-card kbd {
+  background: #12352c;
+  color: #fff3d6;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Cara bermain ---------- */
+.howto-section {
+  color: var(--cream);
+  background:
+    radial-gradient(900px 460px at 88% 0%, rgba(245, 185, 66, 0.14), transparent 62%),
+    radial-gradient(700px 520px at 0% 100%, rgba(53, 185, 123, 0.12), transparent 60%),
+    linear-gradient(180deg, #0d2b24, #09211b);
+}
+
+.howto-section .section-title {
+  color: var(--cream);
+}
+
+.howto-section .section-lead {
+  color: var(--muted);
+}
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.howto-step {
+  padding: 23px 21px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 247, 232, 0.11);
+  background: rgba(255, 247, 232, 0.045);
+}
+
+.step-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--gold-bright);
+}
+
+.howto-step h3 {
+  margin: 8px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.025em;
+}
+
+.howto-step p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.72;
+  color: rgba(255, 247, 232, 0.75);
+}
+
+.howto-step strong {
+  color: var(--gold-bright);
+}
+
+.controls-showcase {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 17px;
+  margin-bottom: 20px;
+}
+
+.control-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 23px 25px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 247, 232, 0.11);
+  background: rgba(255, 247, 232, 0.045);
+}
+
+.control-keys {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 13px;
+  border-bottom: 1px dashed rgba(255, 247, 232, 0.12);
+}
+
+.key-group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 132px;
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fff6df, #e7d4b2);
+  color: #173128;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 4px 0 #a68f68, 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.keycap-wide {
+  min-width: 104px;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+}
+
+.key-or {
+  font-weight: 700;
+  color: rgba(255, 247, 232, 0.4);
+}
+
+.control-keys strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.control-keys small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 247, 232, 0.6);
+}
+
+.control-touch {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 2px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 185, 66, 0.18);
+  background: rgba(245, 185, 66, 0.08);
+}
+
+.touch-pill {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(245, 185, 66, 0.15);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.control-touch p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(255, 247, 232, 0.7);
+}
+
+/* Kartu skor */
+.score-card {
+  display: flex;
+  flex-direction: column;
+  padding: 23px 25px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fff9ec, #f5e8ce);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.score-card h3 {
+  margin: 7px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 33px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--green-900);
+}
+
+.score-card > p {
+  margin: 0 0 14px;
+  font-size: 12.8px;
+  line-height: 1.66;
+  color: #4d6259;
+}
+
+.score-example {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.score-team {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 13px 11px;
+  border-radius: 15px;
+  border: 1px solid rgba(18, 53, 44, 0.12);
+  background: #fffdf7;
+}
+
+.score-team.win {
+  border-color: #e1ad3f;
+  background: linear-gradient(180deg, #fffdf5, #fff4d9);
+  box-shadow: 0 8px 20px rgba(225, 173, 63, 0.22);
+}
+
+.score-badge {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #1a2a22;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.score-team strong {
+  font-size: 12.5px;
+}
+
+.score-chips {
+  display: flex;
+  gap: 5px;
+}
+
+.score-chips span {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--green-900);
+  color: #fff3d3;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.score-team b {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--green-900);
+}
+
+.score-team em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9c6210;
+}
+
+.score-team:not(.win) em {
+  color: #7c8f86;
+}
+
+.score-vs {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: #8da097;
+}
+
+.score-note {
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  color: #677a71 !important;
+}
+
+/* CTA bawah */
+.howto-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 23px 27px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 214, 110, 0.28);
+  background: linear-gradient(120deg, rgba(245, 185, 66, 0.16), rgba(240, 101, 61, 0.1));
+}
+
+.howto-cta h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 29px;
+  letter-spacing: 0.02em;
+}
+
+.howto-cta p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 247, 232, 0.7);
+}
+
+.howto-cta .btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 26px var(--page-pad);
+  background: #061712;
+  border-top: 1px solid rgba(255, 247, 232, 0.08);
+}
+
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 12px;
+  color: rgba(255, 247, 232, 0.56);
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.brand-footer .brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.brand-footer .brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.brand-footer .brand-text strong {
+  font-size: 20px;
+}
+
+.footer-copy {
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .feature-grid,
+  .howto-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-lead {
+    max-width: 520px;
+  }
+  .controls-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .feature-grid,
+  .howto-grid {
+    grid-template-columns: 1fr;
+  }
+  .feature-card {
+    padding: 21px 19px 22px;
+  }
+  .feature-ico {
+    margin-bottom: 16px;
+  }
+  .howto-step {
+    padding: 19px 18px 20px;
+  }
+  .control-card,
+  .score-card {
+    padding: 19px 17px;
+  }
+  .control-keys {
+    gap: 12px;
+  }
+  .key-group {
+    min-width: 116px;
+  }
+  .howto-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .howto-cta .btn {
+    width: 100%;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .score-example {
+    flex-direction: column;
+  }
+  .score-vs {
+    align-self: center;
+    font-size: 15px;
+  }
+}

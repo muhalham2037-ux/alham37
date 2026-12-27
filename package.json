@@ -1,0 +1,19 @@
+{
+  "name": "pacu-kuda-lintasan-nusantara",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game balap kuda co-op multiplayer bertema Nusantara. Ajak teman dalam satu tim, atur ritme, dan menangkan balapan!",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
