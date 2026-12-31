@@ -7,6 +7,7 @@ import {
   lerp,
   hash,
   withAlpha,
+  shade,
   drawHorseSprite,
   drawPalm,
 } from './art.js';
@@ -846,6 +847,7 @@ function drawHorses(ctx, L, frame, view, drawn, manager) {
     const { h, a, x, baseY, s, moving, speed } = item;
     if (x < -170 || x > W + 180) continue;
     const team = TEAM_META[h.team] || TEAM_META[0];
+    const custom = h.customization || {};
     const number = h.lane + 1;
     const g = moving ? clamp(speed / 15, 0, 1.16) : 0;
 
@@ -859,11 +861,13 @@ function drawHorses(ctx, L, frame, view, drawn, manager) {
     drawHorseSprite(ctx, {
       phase: a.phase,
       gallop: g,
-      coat: team.horse,
-      mane: team.horseMane,
+      coat: custom.coat || team.horse,
+      mane: custom.mane || team.horseMane,
       teamColor: team.color,
       teamDark: team.dark,
       teamLight: team.light,
+      riderColor: custom.shirt || team.color,
+      riderDark: custom.shirt ? shade(custom.shirt, -0.35) : team.dark,
       number,
       time: frame.time,
       idle: frame.time + item.idx * 1.7,

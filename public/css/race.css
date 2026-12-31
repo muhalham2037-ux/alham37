@@ -437,22 +437,22 @@
   gap: 4px;
   padding: 12px 14px;
   text-align: center;
-  color: var(--cream);
-  background: rgba(8, 30, 24, 0.9);
-  border: 1px solid rgba(255, 212, 110, 0.42);
+  color: #ffffff;
+  background: #071d17;
+  border: 2px solid #ffd46e;
   border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
 .typing-panel small {
-  color: var(--gold);
+  color: #ffd46e;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
 
 .typing-panel strong {
-  color: var(--gold-bright);
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: 30px;
   letter-spacing: 0.08em;
@@ -463,9 +463,9 @@
   width: 100%;
   box-sizing: border-box;
   padding: 8px 10px;
-  color: var(--ink);
-  background: var(--cream);
-  border: 2px solid transparent;
+  color: #071d17;
+  background: #ffffff;
+  border: 3px solid #ffd46e;
   border-radius: 9px;
   text-align: center;
   text-transform: uppercase;
@@ -480,8 +480,13 @@
 }
 .typing-panel input.is-correct { border-color: #35b97b; }
 
+.typing-panel.is-boost {
+  border-color: #35b97b;
+  box-shadow: 0 0 0 4px rgba(53, 185, 123, 0.2), 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
 .typing-panel span {
-  color: rgba(255, 247, 232, 0.65);
+  color: #d9f4e8;
   font-size: 10px;
 }
 
@@ -887,6 +892,10 @@
   cursor: pointer;
   box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.2), 0 0 26px rgba(245, 185, 66, 0.4);
   animation: readyPulse 1.2s ease-in-out infinite;
+}
+
+.ctrl-boost {
+  display: none !important;
 }
 
 .ctrl-boost.is-ready .ctrl-copy small {

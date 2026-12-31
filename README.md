@@ -51,7 +51,7 @@ Dependensi runtime hanya `express` dan `socket.io`. Semua aset (font, ikon, favi
 
 ### Mode single player
 
-Isi nama joki lalu klik **Main Sendiri vs Bot**. Balapan berjalan langsung di browser dan tidak membutuhkan room atau pemain lain. Tim kamu akan mendapat satu partner bot, sementara tiga tim lain juga diisi bot. Setelah finis, tombol **Main Lagi** memulai balapan solo baru.
+Isi nama joki, pilih kesulitan bot (Santai, Seimbang, atau Lincah), lalu klik **Main Sendiri vs Bot**. Balapan berjalan langsung di browser dan tidak membutuhkan room atau pemain lain. Tim kamu akan mendapat satu partner bot, sementara tiga tim lain juga diisi bot. Setelah finis, tombol **Main Lagi** memulai balapan solo baru.
 
 ### 2. Lobby
 
@@ -63,17 +63,19 @@ Isi nama joki lalu klik **Main Sendiri vs Bot**. Balapan berjalan langsung di br
 
 | Aksi | Keyboard | Layar sentuh |
 | --- | --- | --- |
-| Memacu kuda | Ketik kata yang muncul secepat mungkin | Kolom ketik di tengah layar |
+| Boost ritme | Ketik kata yang muncul secepat mungkin | Kolom ketik di tengah layar |
 | Sprint | Tahan `Spasi` | Tahan tombol **PACU** |
-| Serangan Beregu | `F` (saat Sinergi 100%) | Tombol **SERANG** (aktif saat Sinergi 100%) |
+| Serangan Beregu | Otomatis saat Sinergi 100% | Otomatis saat Sinergi 100% |
 | Jeda / keluar | `Esc` → konfirmasi keluar | Tombol **✕** di kanan atas |
 
 ### 4. Aturan balapan
 
-- **Lari:** Tekan kiri dan kanan **bergantian** untuk menambah kecepatan. Menekan sisi yang sama dua kali berturut-turut membuat kuda **keseleo** (kecepatan turun 14% dan terkunci 0,3 detik).
+- **Lari otomatis:** Kuda tetap berlari tanpa input. Selesaikan satu kata dengan benar untuk mendapat **Boost Ritme otomatis**. Kata yang lebih panjang memberi boost lebih besar.
+- **Salah ketik:** Kata yang salah membuat kuda kehilangan sekitar 28% kecepatan, ritme terkunci setengah detik, dan input mendapat jeda singkat. Ketik dengan teliti agar tidak tertinggal.
+- **Boost adaptif:** Besar Boost Ritme menyesuaikan kecepatan saat ini. Kuda yang tertinggal mendapat dorongan lebih besar dan durasi sedikit lebih panjang, sedangkan kuda yang sudah kencang mendapat dorongan lebih kecil agar permainan tetap seimbang.
 - **Sprint:** Tahan `Spasi` / `PACU` untuk melesat lebih cepat. Sprint menguras stamina 20/detik; tanpa sprint stamina pulih 8,5/detik. Jika stamina habis, kuda **kehabisan napas** (tidak bisa sprint 1,5 detik) — lepas tombol lalu tekan lagi setelah pulih.
 - **Sinergi Tim:** Saat kedua kuda satu tim berlari berdekatan (jarak ≤ 14 m), meter Sinergi naik 9/detik (dan turun perlahan bila berjauhan). Saat mencapai **100%**, pemain bisa menekan `F` / **SERANG**.
-- **Serangan Beregu:** Memberi kedua kuda satu tim lonjakan kecepatan instan +2,3 m/s, menambah stamina +12, dan menaikkan batas kecepatan tim sebesar 15% selama 3,6 detik. Sinergi kembali ke 0 setelah dipakai. Tim yang seluruhnya bot memicu Serangan Beregu sendiri.
+- **Serangan Beregu:** Aktif otomatis saat Sinergi mencapai 100%. Memberi kedua kuda satu tim lonjakan kecepatan instan +2,3 m/s, menambah stamina +12, dan menaikkan batas kecepatan tim sebesar 15% selama 3,6 detik. Sinergi kembali ke 0 setelah dipakai.
 - **Garis finis:** Balapan sepanjang **900 meter**. Kuda yang belum finis 15 detik setelah kuda pertama finis (atau melewati batas waktu balapan) dicatat **DNF**.
 - **Skor tim:** Jumlah posisi finis kedua kuda. Contoh: finis #1 dan #4 = 5 poin. **Poin terkecil menjadi juara.** Jika poin sama, posisi finis terbaik yang menentukan.
 - **Kesulitan bot:**
@@ -128,7 +130,29 @@ Overlay hasil menampilkan klasemen akhir 4 tim beserta urutan finis tiap kuda. S
         ├── render.js         # Renderer lintasan & kuda (Canvas 2D)
         ├── art.js            # Helper warna, sprite kuda & joki, palem
         └── audio.js          # SFX & musik latar (Web Audio API)
+    └── words/
+        └── words.js          # Daftar kata yang tampil saat balapan
+    └── customization/
+        └── customization.js  # Preset warna kuda dan karakter
 ```
+
+### Menambah kata untuk mekanik mengetik
+
+Buka file `public/words/words.js`, lalu tambahkan kata baru di dalam array `WORD_BANK`:
+
+```js
+export const WORD_BANK = [
+  'PACU',
+  'KUDA',
+  'KATA BARU',
+];
+```
+
+Sebaiknya gunakan huruf kapital tanpa tanda baca. Setelah mengubah file, refresh browser. Kata baru akan langsung ikut muncul pada balapan berikutnya.
+
+### Kustomisasi karakter dan kuda
+
+Di beranda, buka **Kustomisasi kuda & karakter**, lalu pilih warna kuda, surai, dan baju joki. Pilihan tersimpan otomatis di browser. Preset warna bawaan dapat diedit di `public/customization/customization.js`.
 
 ### Event Socket.IO utama
 

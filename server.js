@@ -27,6 +27,8 @@ const SPRINT_MULT = 1.2;
 const BOOST_MULT = 1.15;
 const BOOST_DURATION = 3.6;
 const STRIDE_IMPULSE = 1.8;
+const AUTO_RUN_SPEED = 17.2;
+const RHYTHM_BOOST_DURATION = 0.8;
 const SPRINT_ACCEL = 2.2;
 const SPRINT_DRAIN = 20;
 const STAMINA_REGEN = 8.5;
@@ -212,6 +214,7 @@ function makeHorse({
     sprintHeld: false,
     sprintBlocked: false,
     boostUntil: 0,
+    rhythmBoostUntil: 0,
     lastSide: null,
     strideLockUntil: 0,
     exhaustedUntil: 0,
@@ -337,6 +340,10 @@ function botifyHorse(room, horseId) {
 
 function getCap(race, horse, t) {
   let cap = BASE_CAP * horse.speedFactor;
+  // Pemain mendapat sedikit keunggulan agar input mengetik terasa sepadan
+  // dengan ritme bot yang konsisten.
+  if (!horse.isBot) cap *= 1.06;
+  if (t < horse.rhythmBoostUntil) cap *= 1.05;
   if (horse.sprinting) cap *= SPRINT_MULT;
   if (t < horse.boostUntil) cap *= BOOST_MULT;
   return cap;
@@ -346,7 +353,7 @@ function emitRaceEvent(room, payload) {
   io.to(room.code).emit('race:event', payload);
 }
 
-function applyStride(race, horse, side, silent = false, room = null) {
+function applyStride(race, horse, side, silent = false, room = null, wordLength = 0) {
   if (race.phase !== 'racing' || horse.finished) return false;
   const t = race.t;
   if (t < horse.strideLockUntil) return false;
@@ -365,9 +372,16 @@ function applyStride(race, horse, side, silent = false, room = null) {
   }
   const cap = getCap(race, horse, t);
   const targetMax = Math.max(horse.speed, cap + 0.35);
-  horse.speed = Math.min(targetMax, horse.speed + STRIDE_IMPULSE);
+  const speedRatio = Math.max(0, Math.min(1, horse.speed / (BASE_CAP * 1.06)));
+  const lengthBoost = wordLength
+    ? 1 + Math.min(0.55, Math.max(0, wordLength - 4) * 0.07)
+    : 1;
+  const adaptiveImpulse = STRIDE_IMPULSE * (1.35 - speedRatio * 0.45) * lengthBoost;
+  horse.speed = Math.min(targetMax, horse.speed + adaptiveImpulse);
   horse.lastSide = side;
   horse.lastStrideAt = t;
+  // Setiap kata benar menyalakan dorongan ritme singkat.
+  horse.rhythmBoostUntil = t + RHYTHM_BOOST_DURATION + (1 - speedRatio) * 0.35;
   horse.strides += 1;
   return true;
 }
@@ -425,6 +439,12 @@ function updateTeams(room, race, dt, t) {
       emitRaceEvent(room, { type: 'synergy_ready', teamId: team.id });
     } else if (team.synergy < 92) {
       team.readyAnnounced = false;
+    }
+
+    // Serangan Beregu kini otomatis saat Sinergi penuh.
+    if (race.phase === 'racing' && team.synergy >= 100 && !boostActive) {
+      activateTeamBoost(race, team, t, null, room);
+      continue;
     }
 
     const hasHuman = horses.some((h) => !h.isBot);
@@ -557,6 +577,11 @@ function simulateHorse(room, race, horse, dt, t) {
     if (t < horse.boostUntil) cap *= BOOST_MULT;
 
     horse.speed -= (DRAG_BASE + DRAG_COEF * horse.speed) * dt;
+    if (!horse.isBot && !sprinting) {
+      // Kuda pemain tetap berlari otomatis; mengetik kata memberi dorongan
+      // tambahan, bukan menjadi satu-satunya cara untuk bergerak.
+      horse.speed += (AUTO_RUN_SPEED - horse.speed) * Math.min(1, 2.2 * dt);
+    }
     if (sprinting) {
       horse.speed = Math.min(cap, horse.speed + SPRINT_ACCEL * dt);
     }
@@ -1010,7 +1035,26 @@ io.on('connection', (socket) => {
       const horse = race.horses.find((h) => h.id === socket.id);
       if (!horse || horse.isBot) return;
       const side = payload.side === 0 ? 0 : 1;
-      applyStride(race, horse, side, false, room);
+      applyStride(race, horse, side, false, room, Number(payload.wordLength) || 0);
+    }),
+  );
+
+  socket.on(
+    'race:mistake',
+    safe(() => {
+      const room = getRoom(socket);
+      const race = room?.race;
+      if (!room || !race || race.phase !== 'racing') return;
+      const horse = race.horses.find((h) => h.id === socket.id);
+      if (!horse || horse.isBot || horse.finished) return;
+      horse.speed *= 0.72;
+      horse.strideLockUntil = race.t + 0.45;
+      emitRaceEvent(room, {
+        type: 'fumble',
+        playerId: horse.id,
+        teamId: horse.team,
+        reason: 'typing_mistake',
+      });
     }),
   );
 

@@ -127,6 +127,26 @@
             </div>
             <p class="field-hint" id="name-hint">Nama ini muncul di atas kudamu. Maksimal 16 karakter.</p>
 
+            <details class="customizer">
+              <summary>🎨 Kustomisasi kuda &amp; karakter</summary>
+              <div class="customizer-grid">
+                <label>Warna kuda<input id="custom-coat" type="color" value="#B86A32"></label>
+                <label>Warna surai<input id="custom-mane" type="color" value="#5C3318"></label>
+                <label>Warna baju joki<input id="custom-shirt" type="color" value="#F5B942"></label>
+              </div>
+              <small>Pilihan tersimpan otomatis di browser ini.</small>
+            </details>
+
+            <div class="single-difficulty">
+              <span class="field-label">Kesulitan bot single player</span>
+              <div class="difficulty-mini" id="single-difficulty">
+                <button type="button" data-single-diff="santai">Santai</button>
+                <button type="button" data-single-diff="seimbang" class="is-active">Seimbang</button>
+                <button type="button" data-single-diff="lincah">Lincah</button>
+              </div>
+              <small id="single-difficulty-desc">Bot seimbang, cocok untuk latihan.</small>
+            </div>
+
             <button id="btn-create" class="btn btn-primary btn-lg btn-block" type="button">
               <span>Buat Room Baru</span>
               <svg class="btn-ico"><use href="#i-arrow-right"/></svg>
@@ -180,7 +200,7 @@
             <div class="feature-ico ico-coral"><svg><use href="#i-bolt"/></svg></div>
             <span class="feature-num">02</span>
             <h3>Serangan Beregu</h3>
-            <p>Berkudalah berdekatan dengan partner (maksimal 14 meter) untuk mengisi meter Sinergi. Begitu penuh, tekan <kbd>F</kbd> dan kedua kuda melesat bersama!</p>
+            <p>Berkudalah berdekatan dengan partner (maksimal 14 meter) untuk mengisi meter Sinergi. Saat penuh, Serangan Beregu aktif otomatis!</p>
           </article>
           <article class="feature-card">
             <div class="feature-ico ico-blue"><svg><use href="#i-share"/></svg></div>
@@ -228,7 +248,7 @@
           <article class="howto-step">
             <span class="step-label">LANGKAH 04</span>
             <h3>Serang Bareng</h3>
-            <p>Jaga jarak dengan partner maksimal 14 m agar Sinergi terisi. Saat penuh, tekan <kbd>F</kbd> untuk <strong>Serangan Beregu</strong>: dua kuda mendapat sprint emas sekaligus.</p>
+            <p>Jaga jarak dengan partner maksimal 14 m agar Sinergi terisi. Saat penuh, <strong>Serangan Beregu</strong> otomatis memberi sprint emas kepada dua kuda.</p>
           </article>
         </div>
 
@@ -248,7 +268,7 @@
             </div>
             <div class="control-touch">
               <span class="touch-pill">📱 Di HP?</span>
-              <p>Gunakan kolom ketik di tengah layar. Tahan tombol PACU untuk sprint dan gunakan SERANG saat Sinergi penuh.</p>
+              <p>Gunakan kolom ketik di tengah layar. Tahan tombol PACU untuk sprint. Serangan Beregu aktif otomatis saat Sinergi penuh.</p>
             </div>
           </div>
           <div class="score-card">
@@ -370,7 +390,7 @@
             <ul class="tip-list">
               <li><kbd>KATA</kbd> <span>Ketik kata yang muncul untuk memacu kuda.</span></li>
               <li><kbd>SPASI</kbd> <span>Tahan untuk sprint, lepas untuk isi stamina.</span></li>
-              <li><kbd>F</kbd> <span>Serangan Beregu saat Sinergi 100%.</span></li>
+              <li><kbd>AUTO</kbd> <span>Serangan Beregu aktif otomatis saat Sinergi 100%.</span></li>
             </ul>
           </div>
 
@@ -453,7 +473,7 @@
         <strong id="typing-word">NUSANTARA</strong>
         <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
           spellcheck="false" aria-label="Ketik kata untuk memacu kuda" placeholder="Ketik kata di sini">
-        <span>Setiap kata benar memberi satu langkah kuda</span>
+        <span>Kata panjang = BOOST otomatis lebih besar</span>
       </div>
     </div>
 
@@ -506,9 +526,9 @@
             <span class="ctrl-copy"><b>PACU</b><small>tahan</small></span>
             <kbd>SPASI</kbd>
           </button>
-          <button id="btn-boost" class="ctrl-btn ctrl-boost" type="button" aria-label="Serangan Beregu (tombol F)" disabled>
+          <button id="btn-boost" class="ctrl-btn ctrl-boost" type="button" aria-label="Serangan Beregu otomatis" disabled>
             <span class="ctrl-copy"><b>SERANG</b><small>beregu</small></span>
-            <kbd>F</kbd>
+            <kbd>AUTO</kbd>
           </button>
         </div>
       </div>
@@ -547,7 +567,7 @@
         <div class="modal-step"><span class="step-num">1</span><div><strong>Satu tim, dua kuda</strong><p>Kamu dan partner masing-masing mengendarai satu kuda. Poin tim = jumlah posisi finis kalian. Poin paling kecil jadi juara.</p></div></div>
         <div class="modal-step"><span class="step-num">2</span><div><strong>Ketik kata untuk memacu</strong><p>Ketik kata yang muncul secepat mungkin. Setiap kata benar memberi satu dorongan laju kuda.</p></div></div>
         <div class="modal-step"><span class="step-num">3</span><div><strong>Tahan sprint, atur napas</strong><p>Tahan <kbd>SPASI</kbd> / tombol <b>PACU</b> untuk melesat. Stamina habis membuat kuda melambat sementara.</p></div></div>
-        <div class="modal-step"><span class="step-num">4</span><div><strong>Bangun Sinergi, serang bareng</strong><p>Tetap dekat dengan partner (maks. 14 m) agar Sinergi terisi. Saat 100%, tekan <kbd>F</kbd> / <kbd>SERANG</kbd> untuk sprint emas berdua!</p></div></div>
+        <div class="modal-step"><span class="step-num">4</span><div><strong>Bangun Sinergi, serang bareng</strong><p>Tetap dekat dengan partner (maks. 14 m) agar Sinergi terisi. Saat 100%, Serangan Beregu otomatis memberi sprint emas berdua!</p></div></div>
       </div>
       <button class="btn btn-primary btn-block btn-lg" type="button" data-close-modal>Paham, siap balapan!</button>
     </div>

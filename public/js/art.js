@@ -114,6 +114,8 @@ export function drawHorseSprite(ctx, opts) {
     teamColor,
     teamDark,
     teamLight,
+    riderColor = teamColor,
+    riderDark = teamDark,
     number = 1,
     time = 0,
     idle = 0,
@@ -379,13 +381,13 @@ export function drawHorseSprite(ctx, opts) {
   ctx.stroke();
 
   // Badan (membungkuk ke depan)
-  ctx.strokeStyle = teamDark;
+  ctx.strokeStyle = riderDark;
   ctx.lineWidth = 13.2;
   ctx.beginPath();
   ctx.moveTo(-10, -64);
   ctx.lineTo(2, -77);
   ctx.stroke();
-  ctx.strokeStyle = teamColor;
+  ctx.strokeStyle = riderColor;
   ctx.lineWidth = 10.2;
   ctx.beginPath();
   ctx.moveTo(-10, -64);
@@ -400,14 +402,14 @@ export function drawHorseSprite(ctx, opts) {
   ctx.stroke();
 
   // Lengan
-  ctx.strokeStyle = teamDark;
+  ctx.strokeStyle = riderDark;
   ctx.lineWidth = 6.6;
   ctx.beginPath();
   ctx.moveTo(2, -76);
   ctx.lineTo(10.5, -70.5);
   ctx.lineTo(18.5, -71.5);
   ctx.stroke();
-  ctx.strokeStyle = teamColor;
+  ctx.strokeStyle = riderColor;
   ctx.lineWidth = 4.6;
   ctx.beginPath();
   ctx.moveTo(2, -76);
@@ -450,8 +452,8 @@ export function drawHorseSprite(ctx, opts) {
   ctx.stroke();
 
   // Helm
-  ctx.fillStyle = teamColor;
-  ctx.strokeStyle = teamDark;
+  ctx.fillStyle = riderColor;
+  ctx.strokeStyle = riderDark;
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.arc(6, -88, 7.4, Math.PI * 0.86, Math.PI * 2.06);
@@ -468,7 +470,7 @@ export function drawHorseSprite(ctx, opts) {
   ctx.quadraticCurveTo(6, -95.2, 10.8, -91.2);
   ctx.stroke();
   // visor
-  ctx.fillStyle = teamDark;
+  ctx.fillStyle = riderDark;
   ctx.beginPath();
   ctx.moveTo(11.5, -87.2);
   ctx.quadraticCurveTo(17, -85.8, 18, -83.2);

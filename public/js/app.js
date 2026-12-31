@@ -17,14 +17,14 @@ import { clamp, withAlpha } from './art.js';
 import { createRaceView } from './render.js';
 import { audio } from './audio.js';
 import { createHeroDemo } from './hero.js';
+import { WORD_BANK } from '../words/words.js';
+import { CHARACTER_DEFAULTS } from '../customization/customization.js';
 
 const $ = (id) => document.getElementById(id);
 const NAME_KEY = 'pacu-kuda-nickname';
+const CUSTOM_KEY = 'pacu-kuda-customization';
 const INTERP_DELAY_MS = 90;
-const TYPING_WORDS = [
-  'PACU', 'KUDA', 'LARI', 'CEPAT', 'KOMPAK', 'JUARA',
-  'NUSANTARA', 'MERAPI', 'RIMBA', 'SAMUDRA', 'KENCANA',
-];
+const TYPING_WORDS = WORD_BANK;
 
 const els = {
   screenHome: $('screen-home'),
@@ -36,6 +36,11 @@ const els = {
   playCard: $('play-card'),
   btnCreate: $('btn-create'),
   btnSingle: $('btn-single'),
+  customCoat: $('custom-coat'),
+  customMane: $('custom-mane'),
+  customShirt: $('custom-shirt'),
+  singleDifficulty: $('single-difficulty'),
+  singleDifficultyDesc: $('single-difficulty-desc'),
   btnJoin: $('btn-join'),
   btnHowtoCreate: $('btn-howto-create'),
   toastStack: $('toast-stack'),
@@ -117,6 +122,8 @@ const els = {
 const state = {
   screen: 'home',
   name: '',
+  customization: { ...CHARACTER_DEFAULTS },
+  singleDifficulty: 'seimbang',
   room: null,
   race: null,
   lastResults: null,
@@ -157,6 +164,8 @@ let finishFlashTimer = null;
 let sprintPointerId = null;
 let typingIndex = 0;
 let typingSide = 0;
+let typingAcceptedLength = 0;
+let typingLockedUntil = 0;
 let connectionToastShown = false;
 let everConnected = false;
 
@@ -363,6 +372,35 @@ function loadSavedName() {
   if (saved) {
     state.name = saved;
     els.nickname.value = saved;
+  }
+}
+
+function loadCustomization() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null');
+  } catch {
+    saved = null;
+  }
+  state.customization = {
+    ...CHARACTER_DEFAULTS,
+    ...(saved && typeof saved === 'object' ? saved : {}),
+  };
+  if (els.customCoat) els.customCoat.value = state.customization.coat;
+  if (els.customMane) els.customMane.value = state.customization.mane;
+  if (els.customShirt) els.customShirt.value = state.customization.shirt;
+}
+
+function saveCustomization() {
+  state.customization = {
+    coat: els.customCoat?.value || CHARACTER_DEFAULTS.coat,
+    mane: els.customMane?.value || CHARACTER_DEFAULTS.mane,
+    shirt: els.customShirt?.value || CHARACTER_DEFAULTS.shirt,
+  };
+  try {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify(state.customization));
+  } catch {
+    /* abaikan */
   }
 }
 
@@ -725,6 +763,8 @@ function nextTypingWord() {
 function initTypingControls() {
   typingIndex = Math.floor(Math.random() * TYPING_WORDS.length);
   typingSide = 0;
+  typingAcceptedLength = 0;
+  typingLockedUntil = 0;
   if (els.typingWord) els.typingWord.textContent = TYPING_WORDS[typingIndex];
   if (els.wordInput) {
     els.wordInput.value = '';
@@ -737,24 +777,46 @@ function initTypingControls() {
 function handleTypedWord() {
   const r = state.race;
   if (!raceControlsAvailable() || !r || r.phase === 'countdown') return;
+  if (performance.now() < typingLockedUntil) return;
   const typed = els.wordInput.value.trim().toUpperCase();
   const target = TYPING_WORDS[typingIndex];
-  if (typed === target) {
-    pressStride(typingSide, typingSide === 0 ? els.btnLeft : els.btnRight);
-    typingSide = typingSide === 0 ? 1 : 0;
-    els.wordInput.value = '';
-    pulseClass(els.wordInput, 'is-correct', 180);
-    nextTypingWord();
+  if (typed.length < typingAcceptedLength) typingAcceptedLength = typed.length;
+  // Boost diberikan saat satu kata selesai diketik.
+  if (target.startsWith(typed)) {
+    typingAcceptedLength = typed.length;
+    if (typed.length === target.length) {
+      const wordFactor = 1 + Math.min(0.55, Math.max(0, target.length - 4) * 0.07);
+      pressStride(typingSide, typingSide === 0 ? els.btnLeft : els.btnRight, wordFactor);
+      typingSide = typingSide === 0 ? 1 : 0;
+      els.wordInput.value = '';
+      typingAcceptedLength = 0;
+      pulseClass(els.wordInput, 'is-correct', 180);
+      els.typingPanel?.classList.add('is-boost');
+      setTimeout(() => els.typingPanel?.classList.remove('is-boost'), 420);
+      nextTypingWord();
+    }
     return;
   }
-  if (typed.length >= target.length) {
+  if (typed.length > 0) {
     els.wordInput.value = '';
+    typingAcceptedLength = 0;
+    typingLockedUntil = performance.now() + 500;
+    if (r.single) {
+      const horse = r.singleHorses.find((h) => h.id === r.localId);
+      if (horse) {
+        horse.speed *= 0.72;
+        horse.rhythmBoostUntil = 0;
+      }
+      pushFeed('Salah ketik! Kuda kehilangan ritme.', 'warn', 1800);
+    } else {
+      socket.emit('race:mistake');
+    }
     pulseClass(els.wordInput, 'is-wrong', 300);
-    audio.error();
+    audio.fumble();
   }
 }
 
-function pressStride(side, button) {
+function pressStride(side, button, wordFactor = 1) {
   const r = state.race;
   if (!raceControlsAvailable()) return;
   const snap = latestSnapshot(r);
@@ -765,7 +827,11 @@ function pressStride(side, button) {
   if (r.single) {
     const horse = r.singleHorses.find((h) => h.id === r.localId);
     if (horse && horse.lastSide !== side) {
-      horse.speed = Math.min(27, horse.speed + 1.8);
+      const speedRatio = Math.max(0, Math.min(1, horse.speed / 25.4));
+      const adaptiveImpulse = 1.8 * (1.35 - speedRatio * 0.45) * wordFactor;
+      horse.speed = Math.min(29, horse.speed + adaptiveImpulse);
+      horse.dist += 0.05;
+      horse.rhythmBoostUntil = r.singleClock + 0.8 + (1 - speedRatio) * 0.35;
       horse.lastSide = side;
     } else if (horse) {
       horse.speed *= 0.86;
@@ -775,7 +841,10 @@ function pressStride(side, button) {
     pulseClass(button || (side === 0 ? els.btnLeft : els.btnRight), 'is-pressed', 110);
     return;
   }
-  socket.emit('race:stride', { side });
+  socket.emit('race:stride', {
+    side,
+    wordLength: wordFactor > 1 ? Math.round(4 + (wordFactor - 1) / 0.07) : 0,
+  });
   audio.hoof();
   pulseClass(button || (side === 0 ? els.btnLeft : els.btnRight), 'is-pressed', 110);
 }
@@ -1039,6 +1108,7 @@ function startSingleRace() {
     room,
   });
   const r = state.race;
+  r.singleDifficulty = DIFFICULTY[state.singleDifficulty] || DIFFICULTY.seimbang;
   r.single = true;
   r.singleClock = 0;
   r.singlePlace = 0;
@@ -1061,10 +1131,12 @@ function startSingleRace() {
       finished: false,
       place: null,
       dnf: false,
+      customization: i === 0 ? { ...state.customization } : undefined,
       lastSide: null,
       boostUntil: 0,
+      rhythmBoostUntil: 0,
       phase: i * 0.7,
-      base: 19.1 + (i % 4) * 0.55,
+      base: 15 + r.singleDifficulty.botCap * 4 + (i % 4) * 0.35,
     };
   });
   r.buffer = [];
@@ -1163,7 +1235,11 @@ function stepSingleRace(dt) {
       h.sprinting = input.sprintSent && h.stamina > 0;
       if (h.sprinting) h.stamina = Math.max(0, h.stamina - 20 * dt);
       else h.stamina = Math.min(100, h.stamina + 8.5 * dt);
-      const cap = h.sprinting ? 27.2 : 23.5;
+      const cap = h.sprinting ? 29.5 : 25.4;
+      if (r.singleClock < h.rhythmBoostUntil) h.speed = Math.min(cap * 1.1, h.speed + 0.25);
+      if (!h.sprinting) {
+        h.speed += (17.2 - h.speed) * Math.min(1, dt * 2.2);
+      }
       h.speed -= (1.85 + h.speed * 0.026) * dt;
       if (h.speed > cap) h.speed += (cap - h.speed) * Math.min(1, dt * 2);
     }
@@ -1382,6 +1458,7 @@ function buildInterpolatedFrame(r, latest, renderServerNow) {
       finished: hb.finished,
       place: hb.place ?? ha.place ?? null,
       dnf: Boolean(hb.dnf),
+      customization: hb.id === r.localId ? { ...state.customization } : undefined,
     };
   });
 
@@ -1633,7 +1710,7 @@ function updateRaceHud(r, data, local, latest) {
   if (boostActive) {
     hint = 'Serangan Beregu aktif! Kedua kuda melesat bersama.';
   } else if (canBoost) {
-    hint = 'Sinergi penuh! Tekan F / SERANG untuk melesat berdua!';
+    hint = 'Sinergi penuh! Serangan Beregu aktif otomatis!';
   } else if (!local || !partner) {
     hint = 'Tunggu partner bergabung...';
   } else if (local.finished || partner.finished) {
@@ -1880,7 +1957,7 @@ function handleRaceEvent(ev) {
     case 'synergy_ready': {
       if (ev.teamId === r.localTeam) {
         audio.ready();
-        pushFeed('Sinergi penuh! Tekan F untuk Serangan Beregu.', 'gold', 3000);
+        pushFeed('Sinergi penuh! Serangan Beregu akan aktif otomatis.', 'gold', 3000);
       }
       break;
     }
@@ -2093,10 +2170,6 @@ function bindKeyboard() {
         e.preventDefault();
         if (!e.repeat) setSprintSource('sprintKey', true);
         break;
-      case 'KeyF':
-        e.preventDefault();
-        if (!e.repeat) triggerBoost();
-        break;
       default:
         break;
     }
@@ -2124,6 +2197,22 @@ function bindDomEvents() {
   });
   els.btnHowtoCreate.addEventListener('click', createRoom);
   els.btnJoin.addEventListener('click', joinRoom);
+
+  [els.customCoat, els.customMane, els.customShirt].forEach((input) => {
+    input?.addEventListener('input', saveCustomization);
+  });
+
+  els.singleDifficulty?.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-single-diff]');
+    if (!button || !DIFFICULTY[button.dataset.singleDiff]) return;
+    state.singleDifficulty = button.dataset.singleDiff;
+    els.singleDifficulty.querySelectorAll('button').forEach((item) => {
+      item.classList.toggle('is-active', item === button);
+    });
+    if (els.singleDifficultyDesc) {
+      els.singleDifficultyDesc.textContent = DIFFICULTY[state.singleDifficulty].description;
+    }
+  });
 
   els.nickname.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -2256,6 +2345,7 @@ function prefillRoomFromUrl() {
 
 function init() {
   loadSavedName();
+  loadCustomization();
   els.footerYear.textContent = String(new Date().getFullYear());
   syncSoundUI();
   updateHomeButtons();

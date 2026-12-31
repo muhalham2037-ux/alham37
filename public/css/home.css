@@ -221,6 +221,95 @@
   font-size: 15px;
 }
 
+.customizer {
+  margin: 12px 0 2px;
+  padding: 10px 12px;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 212, 110, 0.2);
+  border-radius: 12px;
+}
+
+.customizer summary {
+  cursor: pointer;
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.customizer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.customizer-grid label {
+  display: grid;
+  gap: 4px;
+  color: rgba(255, 247, 232, 0.72);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.customizer-grid input[type='color'] {
+  width: 100%;
+  height: 30px;
+  padding: 2px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(255, 247, 232, 0.3);
+  border-radius: 7px;
+}
+
+.customizer > small {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 247, 232, 0.55);
+  font-size: 10px;
+}
+
+.single-difficulty {
+  margin: 12px 0 4px;
+}
+
+.single-difficulty .field-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.difficulty-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 9px;
+}
+
+.difficulty-mini button {
+  padding: 7px 3px;
+  color: rgba(255, 247, 232, 0.7);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.difficulty-mini button.is-active {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.single-difficulty > small {
+  display: block;
+  margin-top: 5px;
+  color: rgba(255, 247, 232, 0.58);
+  font-size: 10px;
+}
+
 .play-card #btn-single {
   margin-top: 10px;
   border-color: rgba(255, 212, 110, 0.38);
